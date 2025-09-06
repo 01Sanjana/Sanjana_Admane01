@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanjana Admane | Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-blue: #0ff0fc;
+            --neon-pink: #ff2d95;
+            --neon-purple: #8a2be2;
+            --neon-green: #46fc29;
+            --dark-bg: #0a0a16;
+            --darker-bg: #050510;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        body {
+            background: var(--darker-bg);
+            color: #fff;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 45, 149, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 60%, rgba(0, 240, 252, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 50% 80%, rgba(138, 43, 226, 0.1) 0%, transparent 20%);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: var(--dark-bg);
+            padding: 30px 0;
+            text-align: center;
+            border-bottom: 1px solid var(--neon-purple);
+            box-shadow: 0 0 15px rgba(138, 43, 226, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-pink), var(--neon-purple));
+            box-shadow: 0 0 15px rgba(0, 240, 252, 0.7);
+        }
+        
+        .profile-img-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--neon-blue);
+            box-shadow: 
+                0 0 10px var(--neon-blue),
+                0 0 20px var(--neon-blue),
+                inset 0 0 15px var(--neon-blue);
+            animation: pulse 3s infinite alternate;
+        }
+        
+        .upload-btn {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: var(--neon-pink);
+            color: white;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 0 10px var(--neon-pink);
+            transition: all 0.3s ease;
+        }
+        
+        .upload-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 15px var(--neon-pink);
+        }
+        
+        #file-input {
+            display: none;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 
+                    0 0 10px var(--neon-blue),
+                    0 0 20px var(--neon-blue),
+                    inset 0 0 15px var(--neon-blue);
+            }
+            100% {
+                box-shadow: 
+                    0 0 15px var(--neon-pink),
+                    0 0 30px var(--neon-pink),
+                    inset 0 0 20px var(--neon-pink);
+            }
+        }
+        
+        .header-content h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue);
+            color: #fff;
+            letter-spacing: 2px;
+            animation: textGlow 2s infinite alternate;
+        }
+        
+        @keyframes textGlow {
+            0% {
+                text-shadow: 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue);
+            }
+            100% {
+                text-shadow: 0 0 15px var(--neon-pink), 0 0 25px var(--neon-pink), 0 0 35px var(--neon-pink);
+            }
+        }
+        
+        .header-content p {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--neon-green);
+            text-shadow: 0 0 5px var(--neon-green);
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            color: #fff;
+            font-size: 1.8rem;
+            transition: all 0.3s ease;
+            text-shadow: 0 0 5px var(--neon-blue);
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+        }
+        
+        .social-links a:hover {
+            transform: translateY(-5px);
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px var(--neon-blue);
+            box-shadow: 0 0 15px var(--neon-blue);
+        }
+        
+        section {
+            padding: 60px 0;
+            position: relative;
+        }
+        
+        section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 5%;
+            right: 5%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--neon-purple), transparent);
+        }
+        
+        section h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+            font-family: 'Orbitron', sans-serif;
+            color: var(--neon-pink);
+            text-shadow: 0 0 10px var(--neon-pink);
+            letter-spacing: 2px;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 25%;
+            width: 50%;
+            height: 3px;
+            background: var(--neon-blue);
+            box-shadow: 0 0 10px var(--neon-blue);
+        }
+        
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(10, 10, 22, 0.8);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid var(--neon-blue);
+            box-shadow: 0 0 15px rgba(0, 240, 252, 0.3);
+            backdrop-filter: blur(5px);
+        }
+        
+        .about-text h3 {
+            color: var(--neon-green);
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+            text-shadow: 0 0 5px var(--neon-green);
+        }
+        
+        .about-text p {
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+        
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .detail-card {
+            background: rgba(10, 10, 22, 0.8);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid var(--neon-purple);
+            box-shadow: 0 0 15px rgba(138, 43, 226, 0.3);
+            text-align: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+        
+        .detail-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 20px rgba(0, 240, 252, 0.5);
+        }
+        
+        .detail-card i {
+            font-size: 2.5rem;
+            color: var(--neon-blue);
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px var(--neon-blue);
+        }
+        
+        .detail-card h3 {
+            color: var(--neon-pink);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            width: 3px;
+            height: 100%;
+            background: var(--neon-blue);
+            box-shadow: 0 0 10px var(--neon-blue);
+            transform: translateX(-50%);
+        }
+        
+        .timeline-item {
+            width: 50%;
+            padding: 20px 40px;
+            position: relative;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content {
+            background: rgba(10, 10, 22, 0.8);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid var(--neon-green);
+            box-shadow: 0 0 15px rgba(70, 252, 41, 0.3);
+            backdrop-filter: blur(5px);
+        }
+        
+        .timeline-content h3 {
+            color: var(--neon-blue);
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .timeline-content .date {
+            color: var(--neon-pink);
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: block;
+            text-shadow: 0 0 5px var(--neon-pink);
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .skill {
+            margin-bottom: 25px;
+        }
+        
+        .skill-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            color: var(--neon-green);
+        }
+        
+        .skill-bar {
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .skill-bar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-pink));
+            opacity: 0.2;
+        }
+        
+        .skill-progress {
+            height: 100%;
+            background: var(--neon-blue);
+            border-radius: 10px;
+            box-shadow: 0 0 10px var(--neon-blue);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .skill-progress::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: shine 2s infinite;
+        }
+        
+        @keyframes shine {
+            0% {
+                transform: translateX(-100%);
+            }
+            100% {
+                transform: translateX(100%);
+            }
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(10, 10, 22, 0.8);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid var(--neon-purple);
+            box-shadow: 0 0 15px rgba(138, 43, 226, 0.3);
+            backdrop-filter: blur(5px);
+        }
+        
+        .contact-item i {
+            width: 50px;
+            height: 50px;
+            background: var(--neon-pink);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            text-shadow: 0 0 5px var(--neon-pink);
+            box-shadow: 0 0 10px var(--neon-pink);
+        }
+        
+        .contact-form {
+            background: rgba(10, 10, 22, 0.8);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid var(--neon-blue);
+            box-shadow: 0 0 15px rgba(0, 240, 252, 0.3);
+            backdrop-filter: blur(5px);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--neon-green);
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--neon-purple);
+            border-radius: 8px;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 10px var(--neon-blue);
+        }
+        
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink));
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 0 10px rgba(0, 240, 252, 0.5);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 20px rgba(0, 240, 252, 0.8);
+        }
+        
+        footer {
+            background: var(--dark-bg);
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            border-top: 1px solid var(--neon-purple);
+            box-shadow: 0 0 15px rgba(138, 43, 226, 0.3);
+        }
+        
+        footer p {
+            text-shadow: 0 0 5px var(--neon-blue);
+        }
+        
+        /* Neon circles decoration */
+        .neon-circle {
+            position: fixed;
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0.3;
+            filter: blur(15px);
+        }
+        
+        .circle-1 {
+            width: 300px;
+            height: 300px;
+            background: var(--neon-blue);
+            top: 10%;
+            left: 5%;
+        }
+        
+        .circle-2 {
+            width: 200px;
+            height: 200px;
+            background: var(--neon-pink);
+            top: 60%;
+            right: 5%;
+        }
+        
+        .circle-3 {
+            width: 250px;
+            height: 250px;
+            background: var(--neon-purple);
+            bottom: 10%;
+            left: 20%;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .header-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .timeline::before {
+                left: 20px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 20px;
+                left: 0 !important;
+            }
+            
+            section h2 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Custom badges */
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin: 5px;
+            background: rgba(70, 252, 41, 0.2);
+            border: 1px solid var(--neon-green);
+            color: var(--neon-green);
+            text-shadow: 0 0 5px var(--neon-green);
+        }
+
+        .event-highlight {
+            background: rgba(138, 43, 226, 0.2);
+            border: 1px solid var(--neon-purple);
+            color: #fff;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+            box-shadow: 0 0 10px rgba(138, 43, 226, 0.3);
+        }
+
+        .event-highlight i {
+            color: var(--neon-pink);
+            margin-right: 10px;
+        }
+        
+        /* Upload instructions */
+        .upload-instructions {
+            background: rgba(255, 45, 149, 0.1);
+            border: 1px solid var(--neon-pink);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+            text-align: center;
+            box-shadow: 0 0 10px rgba(255, 45, 149, 0.3);
+        }
+        
+        .upload-instructions p {
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Decorative circles -->
+    <div class="neon-circle circle-1"></div>
+    <div class="neon-circle circle-2"></div>
+    <div class="neon-circle circle-3"></div>
+    
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="profile-img-container">
+                <img id="profile-picture" src="https://placehold.co/180x180/0a0a16/0ff0fc?text=SA" alt="Sanjana Admane" class="profile-img">
+                <label for="file-input" class="upload-btn">
+                    <i class="fas fa-camera"></i>
+                </label>
+                <input type="file" id="file-input" accept="image/*">
+            </div>
+            <div class="header-content">
+                <h1>SANJANA ADMANE</h1>
+                <p>BTech Information Technology Student</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2>ABOUT ME</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Hello, I'm Sanjana Admane</h3>
+                    <p>I'm a passionate Information Technology student currently in my second year of BTech studies. I'm 19 years old and deeply interested in technology, innovation, and creative problem-solving.</p>
+                    <p>I believe in pushing boundaries and exploring new technologies to create innovative solutions. My journey in tech has been exciting so far, with participation in various hackathons, innovation challenges, and technical events.</p>
+                    
+                    <div class="event-highlight">
+                        <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+                        <p>BTech in Information Technology (Second Year)</p>
+                    </div>
+                    
+                    <div class="event-highlight">
+                        <h3><i class="fas fa-certificate"></i> Certifications & Progress</h3>
+                        <p>✅ Completed MATLAB course in Mathematics</p>
+                        <p>✅ Completed MOOC course in C Programming</p>
+                        <p>🔄 Progressing toward Python certification by Infosys</p>
+                        <p>✅ NPTL Soft Skills certification (ELITE position)</p>
+                    </div>
+                    
+                    <div class="upload-instructions">
+                        <p><strong>Upload your profile picture</strong></p>
+                        <p>Click on the camera icon next to your profile picture to upload your photo</p>
+                    </div>
+                </div>
+                <div class="details-grid">
+                    <div class="detail-card">
+                        <i class="fas fa-medal"></i>
+                        <h3>IDEAS^3 Participant</h3>
+                        <p>National level innovation challenge under Industry Academic Conclave 2.0</p>
+                    </div>
+                    <div class="detail-card">
+                        <i class="fas fa-code"></i>
+                        <h3>Hackronics</h3>
+                        <p>24hr hackathon participant</p>
+                    </div>
+                    <div class="detail-card">
+                        <i class="fas fa-paint-brush"></i>
+                        <h3>WEBSTASH</h3>
+                        <p>Participant in event about Figma, UI, and web development</p>
+                    </div>
+                    <div class="detail-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>CTF Challenge</h3>
+                        <p>24hr Capture The Flag by ENCIFER.X (Phoenix Academy)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" style="background-color: rgba(5, 5, 16, 0.8);">
+        <div class="container">
+            <h2>PARTICIPATIONS & ROLES</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <span class="date">2023</span>
+                        <h3>AVTAR 3.0 Event</h3>
+                        <p>Participant in AR/VR event</p>
+                        <p>Learned to create 3D models and explored MyWebAR</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <span class="date">2023</span>
+                        <h3>Control Crew Member</h3>
+                        <p>SVPCET Student Organization</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <span class="date">2023</span>
+                        <h3>Discipline Team Member</h3>
+                        <p>Student Council (SADC)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="container">
+            <h2>MY SKILLS</h2>
+            <div class="skills-grid">
+                <div class="skill">
+                    <div class="skill-info">
+                        <span>C Programming</span>
+                        <span>85%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 85%;"></div>
+                    </div>
+                </div>
+                <div class="skill">
+                    <div class="skill-info">
+                        <span>Python</span>
+                        <span>75%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 75%;"></div>
+                    </div>
+                </div>
+                <div class="skill">
+                    <div class="skill-info">
+                        <span>MATLAB</span>
+                        <span>80%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 80%;"></div>
+                    </div>
+                </div>
+                <div class="skill">
+                    <div class="skill-info">
+                        <span>Photo Editing</span>
+                        <span>70%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 70%;"></div>
+                    </div>
+                </div>
+                <div class="skill">
+                    <div class="skill-info">
+                        <span>HTML</span>
+                        <span>65%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 65%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" style="background-color: rgba(5, 5, 16, 0.8);">
+        <div class="container">
+            <h2>CONTACT ME</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h3>Email</h3>
+                            <p>sanjanaadmane926@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h3>Phone</h3>
+                            <p>+91 8459751018</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h3>Location</h3>
+                            <p>Nagpur, India</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-university"></i>
+                        <div>
+                            <h3>Education</h3>
+                            <p>BTech Information Technology</p>
+                            <p>Second Year Student</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form>
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" placeholder="Enter your name">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Your Email</label>
+                            <input type="email" id="email" placeholder="Enter your email">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Your Message</label>
+                            <textarea id="message" placeholder="Enter your message"></textarea>
+                        </div>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Sanjana Admane. All Rights Reserved.</p>
+            <p>Designed with ❤️ and Neon Glow</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple form validation
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            
+            if (name && email && message) {
+                alert('Thank you for your message! I will get back to you soon.');
+                document.querySelector('form').reset();
+            } else {
+                alert('Please fill in all fields.');
+            }
+        });
+
+        // Add animation to elements when they come into view
+        document.addEventListener('DOMContentLoaded', function() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            // Observe all detail cards and timeline items
+            document.querySelectorAll('.detail-card, .timeline-content, .skill').forEach(el => {
+                el.style.opacity = 0;
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(el);
+            });
+        });
+
+        // Profile picture upload functionality
+        document.getElementById('file-input').addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('profile-picture').src = e.target.result;
+                    
+                    // Save to localStorage for persistence
+                    localStorage.setItem('profilePicture', e.target.result);
+                    
+                    // Show success message
+                    alert('Profile picture updated successfully!');
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Load saved profile picture from localStorage if available
+        window.addEventListener('load', function() {
+            const savedProfilePicture = localStorage.getItem('profilePicture');
+            if (savedProfilePicture) {
+                document.getElementById('profile-picture').src = savedProfilePicture;
+            }
+        });
+    </script>
+</body>
+</html>
